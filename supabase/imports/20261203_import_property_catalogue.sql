@@ -1,6 +1,15 @@
 -- Prepared from the verified JSON mapping and current Wulfri Homes records.
--- Inserts only; existing matching rows are preserved. No import has been executed.
-BEGIN;
+-- Inserts only; existing matching rows are preserved.
+DO $property_catalogue_import$
+DECLARE
+  expected_media BIGINT;
+  actual_media BIGINT;
+  expected_discover_media BIGINT;
+  actual_discover_media BIGINT;
+  expected_static_media BIGINT;
+  actual_static_media BIGINT;
+  actual_options BIGINT;
+BEGIN
 
 CREATE TEMP TABLE _property_catalogue_import_stage (
   source_key TEXT PRIMARY KEY,
@@ -2049,8 +2058,6 @@ $property_catalogue_payload$::JSONB) AS mapped(
   media JSONB
 );
 
-DO $identity_preflight$
-BEGIN
   IF (SELECT COUNT(*) FROM _property_catalogue_import_stage) <> 18
      OR (SELECT COUNT(*) FROM _property_catalogue_import_stage WHERE action = 'match_existing') <> 7
      OR (SELECT COUNT(*) FROM _property_catalogue_import_stage WHERE action = 'create_new') <> 11 THEN
@@ -2222,9 +2229,6 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Offering data conflicts with the existing catalogue identity; no rows imported';
   END IF;
-END;
-$identity_preflight$;
-
 INSERT INTO public.property_estates (
   catalogue_key, slug, name, location, city, state, country, country_code,
   lga, locality, development_corridor, tagline, description, detail_content,
@@ -2324,8 +2328,6 @@ CROSS JOIN LATERAL jsonb_to_record(staged.offering_data) AS expected(
 )
 ON CONFLICT DO NOTHING;
 
-DO $parent_verification$
-BEGIN
   IF (
     SELECT COUNT(*)
     FROM _property_catalogue_import_stage AS staged
@@ -2450,11 +2452,7 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Offering data verification failed; transaction will roll back';
   END IF;
-END;
-$parent_verification$;
 
-DO $child_preflight$
-BEGIN
   IF EXISTS (
     SELECT 1
     FROM _property_catalogue_import_stage AS staged
@@ -2537,9 +2535,6 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Media source identity conflicts with a different asset; no rows imported';
   END IF;
-END;
-$child_preflight$;
-
 INSERT INTO public.property_offering_options (
   offering_id, source_option_key, label, unit_type, size_value, size_unit,
   size_display, bedrooms, has_bq, availability_status, development_status,
@@ -2624,16 +2619,7 @@ CROSS JOIN LATERAL jsonb_to_record(item.value) AS expected(
 )
 ON CONFLICT (estate_id, source_media_key) DO NOTHING;
 
-DO $final_verification$
-DECLARE
-  expected_media BIGINT;
-  actual_media BIGINT;
-  expected_discover_media BIGINT;
-  actual_discover_media BIGINT;
-  expected_static_media BIGINT;
-  actual_static_media BIGINT;
-  actual_options BIGINT;
-BEGIN
+
   SELECT COUNT(*) INTO actual_options
   FROM _property_catalogue_import_stage AS staged
   JOIN public.property_offerings AS offering
@@ -2731,6 +2717,4 @@ BEGIN
     actual_media, actual_discover_media, actual_static_media;
   END IF;
 END;
-$final_verification$;
-
-COMMIT;
+$property_catalogue_import$;
