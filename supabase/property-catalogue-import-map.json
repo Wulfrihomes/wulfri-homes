@@ -1,0 +1,975 @@
+{
+  "source": "WULFRI Discover",
+  "inventory_source": "supabase/migrations/20261128143800_stage_6c_geographic_data_normalisation.sql",
+  "detail_sources": [
+    "supabase/migrations/20261116173216_7fe1c9a8-63a7-43d2-8355-402db591ce5d.sql",
+    "supabase/migrations/20261108062818_4854e386-4032-42c5-9a89-f2118b752dd9.sql"
+  ],
+  "offering_count": 18,
+  "existing_match_count": 7,
+  "new_record_count": 11,
+  "target_slug_strategy": "New-record target slugs preserve the source_key; existing records use explicit target_slug crosswalks.",
+  "estate_key_strategy": "For this one-source-record-per-estate mapping, use target_slug for property_estates.catalogue_key and slug; use source_key for property_offerings source identity.",
+  "excluded_legacy_records": [
+    "Wulfri Smart City",
+    "Emerald Court",
+    "Royal Crest Estate",
+    "Wulfri Commercial Park"
+  ],
+  "source_fields_not_invented": [
+    "Unknown values are null and listed in the per-record missing-field list.",
+    "Existing matches retain their current Wulfri Homes data; this map does not replace it.",
+    "Promotion terms are notes, not base prices or payment-plan schedules."
+  ],
+  "offerings": [
+    {
+      "source_key": "country-home",
+      "name": "Country Home Estate",
+      "action": "match_existing",
+      "target_slug": "country-home-estate",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Oyo",
+        "city": "Ibadan",
+        "lga": "Ido",
+        "locality": "Ido",
+        "development_corridor": "Along Ido-Eruwa Road"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "lushville-estate",
+      "name": "Lushville Estate",
+      "action": "match_existing",
+      "target_slug": "lushville-estate",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Oyo",
+        "city": "Ibadan",
+        "lga": "Ido",
+        "locality": "Lamini, Apete",
+        "development_corridor": "Off Apete-Awotan Road"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "zylus-olumo-pride",
+      "name": "Zylus Olumo Pride",
+      "action": "match_existing",
+      "target_slug": "zylus-olumo-pride",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Ogun",
+        "city": "Abeokuta",
+        "lga": null,
+        "locality": "Oke-Mosan",
+        "development_corridor": "Along Housing Corporation / Olomore axis"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "emirates-parks-and-gardens",
+      "name": "Emirates Parks & Gardens",
+      "action": "match_existing",
+      "target_slug": "emirates-parks-gardens",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Ogun",
+        "city": "Sagamu",
+        "lga": "Sagamu",
+        "locality": "Ewu-Ode",
+        "development_corridor": "Off Lagos-Ibadan Expressway, before Sagamu Interchange"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "zylus-chrystland-city",
+      "name": "Zylus Chrystland City",
+      "action": "match_existing",
+      "target_slug": "zylus-chrystland-city",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Epe",
+        "lga": "Epe",
+        "locality": "Ilara",
+        "development_corridor": "By St. Augustine University, Epe-Ijebu Ode Road"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "the-legacy",
+      "name": "The Legacy",
+      "action": "match_existing",
+      "target_slug": "the-legacy",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Oyo",
+        "city": "Ibadan",
+        "lga": "Oluyole",
+        "locality": "Odo-Ona Nla / Oluyole",
+        "development_corridor": "Along Ibadan-Ijebu Ode Road"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "micasa-lagos-micasa-lagos",
+      "name": "MiCasa Lagos",
+      "action": "match_existing",
+      "target_slug": "micasa-lagos",
+      "existing_data_source": "src/data/wulfri.ts",
+      "category": "land",
+      "category_basis": "matched Wulfri Homes record",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Ibeju-Lekki",
+        "lga": "Ibeju-Lekki",
+        "locality": "Elerangbe",
+        "development_corridor": "Along Lekki-Epe Expressway corridor"
+      },
+      "options": null,
+      "media": null,
+      "missing_discover_fields": [
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ],
+      "notes": [
+        "Source identity differs from the existing local slug; use this explicit crosswalk.",
+        "The existing local display name is 'Micasa Lagos'."
+      ]
+    },
+    {
+      "source_key": "manny-estate",
+      "name": "Manny Estate",
+      "action": "create_new",
+      "target_slug": "manny-estate",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Manny Estate",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": "under_construction_shell",
+      "phase": null,
+      "title_documentation": null,
+      "description": "Shell-finished terrace bungalow homes in Majidun, Ikorodu, offering buyers the opportunity to personalize their interiors to suit their style and lifestyle.",
+      "offering_description": "Shell-finished terrace bungalow homes in Majidun, Ikorodu.",
+      "tagline": "Shell-finished homes ready for your personal touch.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Ikorodu",
+        "lga": "Ikorodu",
+        "locality": "Majidun",
+        "development_corridor": "Along Ikorodu Road corridor",
+        "location": "Majidun, Ikorodu, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "MANNY-2BR-BUNGALOW-SHELL",
+          "label": "2-bedroom terrace bungalow (shell)",
+          "unit_type": "Bungalow",
+          "bedrooms": 2,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": "under_construction_shell",
+          "price_amount": 40000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        },
+        {
+          "source_option_key": "MANNY-3BR-BUNGALOW-SHELL",
+          "label": "3-bedroom terrace bungalow (shell)",
+          "unit_type": "Bungalow",
+          "bedrooms": 3,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": "under_construction_shell",
+          "price_amount": 50000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "manny-estate-terrace-1.jpg",
+          "media_type": "photo",
+          "title": "Manny Estate — terrace bungalow",
+          "url": "/__l5e/assets-v1/ea54abea-6b65-425d-b3cf-02ee6f550a12/manny-estate-terrace-1.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "manny-estate-terrace-2.jpg",
+          "media_type": "photo",
+          "title": "Manny Estate — completed home",
+          "url": "/__l5e/assets-v1/606bdeaf-14f0-48e1-8bdf-f5cd4fadb08f/manny-estate-terrace-2.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "marula-park",
+      "name": "Marula Park",
+      "action": "create_new",
+      "target_slug": "marula-park",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Marula Park",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "description": "An affordable, gated residential community in Lagos New Town, close to Lakowe Lakes Golf & Country Estate and Beechwood Park I & II, with landscaped surroundings and access to the Lekki-Epe Expressway and Lekki Free Trade Zone.",
+      "offering_description": "Gated residential homes in Lagos New Town, Lakowe.",
+      "tagline": "A gated community in Lagos New Town.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Ibeju-Lekki",
+        "locality": "Lakowe (Lagos New Town)",
+        "development_corridor": "Near Lakowe Lakes Golf & Beechwood Park",
+        "location": "Lakowe, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "MARULA-1BR-APARTMENT",
+          "label": "1-bedroom apartment",
+          "unit_type": "Apartment",
+          "bedrooms": 1,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 60000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        },
+        {
+          "source_option_key": "MARULA-2BR-APARTMENT",
+          "label": "2-bedroom apartment",
+          "unit_type": "Apartment",
+          "bedrooms": 2,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 85000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "marula-park-street.jpg",
+          "media_type": "photo",
+          "title": "Marula Park — community street",
+          "url": "/__l5e/assets-v1/914c7270-e133-4f45-9b25-cb598a05ec7d/marula-park-street.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "marula-park-building.jpg",
+          "media_type": "photo",
+          "title": "Marula Park — homes",
+          "url": "/__l5e/assets-v1/ef13e71e-571f-4a65-adae-29c45ffc95be/marula-park-building.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "ibudo-wura",
+      "name": "Ibudo-Wura",
+      "action": "create_new",
+      "target_slug": "ibudo-wura",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Ibudo-Wura",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "description": "A residential estate in Lakowe, Lagos, offering ensuite one- and two-bedroom apartments near Lakowe Lakes Golf & Country Estate and Beechwood Park, with essential amenities and convenient connectivity.",
+      "offering_description": "Ensuite apartments in Lakowe.",
+      "tagline": "Affordable modern living near Lakowe Lakes.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Ibeju-Lekki",
+        "locality": "Lakowe (Lagos New Town)",
+        "development_corridor": "Near Lakowe Lakes Golf & Beechwood Park",
+        "location": "Lakowe, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "IBUDO-WURA-1BR-APARTMENT",
+          "label": "1-bedroom apartment",
+          "unit_type": "Apartment",
+          "bedrooms": 1,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 65000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        },
+        {
+          "source_option_key": "IBUDO-WURA-2BR-APARTMENT",
+          "label": "2-bedroom apartment",
+          "unit_type": "Apartment",
+          "bedrooms": 2,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 93000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "ibudo-wura-apartments-1.jpg",
+          "media_type": "photo",
+          "title": "Ibudo-Wura — apartments",
+          "url": "/__l5e/assets-v1/bfddd4ac-5704-4d15-96f8-af0f88cbe257/ibudo-wura-apartments-1.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "ibudo-wura-aerial.jpg",
+          "media_type": "photo",
+          "title": "Ibudo-Wura — aerial view",
+          "url": "/__l5e/assets-v1/dd151c73-642b-4f26-8297-0a8f82e93f3b/ibudo-wura-aerial.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "beacon-apartment-phase-2",
+      "name": "Beacon Apartment Phase 2",
+      "action": "create_new",
+      "target_slug": "beacon-apartment-phase-2",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Beacon Apartment Phase 2",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "description": "A residential development at Command, Ipaja, offering spacious, functional living designed to make homeownership more affordable.",
+      "offering_description": "Residential apartments at Command, Ipaja.",
+      "tagline": "Comfortable, functional living at Command, Ipaja.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Alimosho",
+        "locality": "Command, Ipaja",
+        "development_corridor": "Along Command Road corridor",
+        "location": "Command, Ipaja, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "BEACON-2BR-APARTMENT",
+          "label": "2-bedroom apartment",
+          "unit_type": "Apartment",
+          "bedrooms": 2,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 65000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "beacon-apartments-1.jpg",
+          "media_type": "photo",
+          "title": "Beacon Apartments — exterior rendering",
+          "url": "/__l5e/assets-v1/ba24b38a-21af-4bec-b7c6-61a373331675/beacon-apartments-1.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "beacon-apartments-2.jpg",
+          "media_type": "photo",
+          "title": "Beacon Apartments — estate view",
+          "url": "/__l5e/assets-v1/77267137-0c54-4570-a341-9b555c27a41e/beacon-apartments-2.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ],
+      "notes": [
+        "The name includes 'Phase 2'; the source has no separate structured phase value."
+      ]
+    },
+    {
+      "source_key": "zylus-prime-resort",
+      "name": "Zylus Prime Resort",
+      "action": "create_new",
+      "target_slug": "zylus-prime-resort",
+      "category": null,
+      "category_basis": null,
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Eti-Osa",
+        "locality": "Sangotedo (Hopeville Estate)",
+        "development_corridor": "Off Lekki-Epe Expressway"
+      },
+      "options": null,
+      "media": null,
+      "source_notes": [
+        "A promo migration references 7% off and a six-month interest-free promotion; these are not a verified base price or complete payment plan."
+      ],
+      "missing_source_fields": [
+        "category",
+        "description",
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "capital-gardens-estate",
+      "name": "Capital Gardens Estate",
+      "action": "create_new",
+      "target_slug": "capital-gardens-estate",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Capital Terrace",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "description": "Nestled within Capital Gardens Estate, Capital Terrace is located along the Lekki–Epe Expressway in Eleko, Ibeju-Lekki. It features stylish architecture, thoughtfully designed spaces, and a tranquil environment, combining contemporary living with lasting value.",
+      "offering_description": "Terrace homes within Capital Gardens Estate, along the Lekki-Epe Expressway in Eleko.",
+      "tagline": "Contemporary living at Eleko, Ibeju-Lekki.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Ibeju-Lekki",
+        "lga": "Ibeju-Lekki",
+        "locality": "Eleko",
+        "development_corridor": "Along Lekki-Epe Expressway",
+        "location": "Along Lekki-Epe Expressway, Eleko, Ibeju-Lekki, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "CAPITAL-3BR-TERRACE",
+          "label": "3-bedroom terrace",
+          "unit_type": "Terrace",
+          "bedrooms": 3,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 95000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "capital-terrace-exterior-1.jpg",
+          "media_type": "photo",
+          "title": "Capital Terrace — exterior view",
+          "url": "/__l5e/assets-v1/76856264-9753-4d55-9be4-8ff4b80a7356/capital-terrace-exterior-1.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "capital-terrace-exterior-2.jpg",
+          "media_type": "photo",
+          "title": "Capital Terrace — residence",
+          "url": "/__l5e/assets-v1/7e736e32-fe85-451b-b996-edd856f30327/capital-terrace-exterior-2.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "mapple-ville-estate",
+      "name": "Mapple Ville Estate",
+      "action": "create_new",
+      "target_slug": "mapple-ville-estate",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Mapple Ville Estate",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": "off_plan",
+      "phase": null,
+      "title_documentation": null,
+      "description": "An off-plan residential development by LBS along the Lekki-Epe Expressway. The brochure describes the homes as an opportunity for homeowners and investors in a growing Lekki neighbourhood.",
+      "offering_description": "Off-plan terraces and apartments by LBS.",
+      "tagline": "Off-plan homes near LBS.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Eti-Osa",
+        "locality": "Ogombo",
+        "development_corridor": "By Pan-Atlantic University (LBS), Lekki-Epe Expressway",
+        "location": "By LBS, Lekki-Epe Expressway, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "MAPPLE-3BR-TERRACE",
+          "label": "3-bedroom terrace",
+          "unit_type": "Terrace",
+          "bedrooms": 3,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": "off_plan",
+          "price_amount": 135000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        },
+        {
+          "source_option_key": "MAPPLE-3BR-TERRACE-BQ",
+          "label": "3-bedroom terrace + BQ",
+          "unit_type": "Terrace",
+          "bedrooms": 3,
+          "has_bq": true,
+          "availability_status": "available",
+          "development_status": "off_plan",
+          "price_amount": 140000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        },
+        {
+          "source_option_key": "MAPPLE-2BR-APARTMENT",
+          "label": "2-bedroom apartment",
+          "unit_type": "Apartment",
+          "bedrooms": 2,
+          "has_bq": false,
+          "availability_status": "available",
+          "development_status": "off_plan",
+          "price_amount": 105000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "mapple-ville-aerial.jpg",
+          "media_type": "photo",
+          "title": "Mapple Ville — aerial view",
+          "url": "/__l5e/assets-v1/49808b8d-3173-40d1-88d0-cea8321de1d0/mapple-ville-aerial.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "mapple-ville-terraces.jpg",
+          "media_type": "photo",
+          "title": "Mapple Ville — terraces",
+          "url": "/__l5e/assets-v1/7523785a-9fd3-46f9-8d57-6efd3da943c8/mapple-ville-terraces.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "woodsville-estate",
+      "name": "Woodsville Estate",
+      "action": "create_new",
+      "target_slug": "woodsville-estate",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "Woodsville Estate",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": "off_plan",
+      "phase": null,
+      "title_documentation": null,
+      "description": "An off-plan residential development in Ogombo, by Abraham Adesanya, with two- and three-bedroom terrace homes for homeowners and investors seeking modern living and access to nearby amenities.",
+      "offering_description": "Off-plan terrace homes in Ogombo.",
+      "tagline": "Off-plan terrace homes in Ogombo.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Eti-Osa",
+        "locality": "Ogombo",
+        "development_corridor": "By Abraham Adesanya roundabout axis",
+        "location": "Ogombo, by Abraham Adesanya, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "WOODSVILLE-3BR-TERRACE-BQ",
+          "label": "3-bedroom terrace + BQ",
+          "unit_type": "Terrace",
+          "bedrooms": 3,
+          "has_bq": true,
+          "availability_status": "available",
+          "development_status": "off_plan",
+          "price_amount": 135000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        },
+        {
+          "source_option_key": "WOODSVILLE-2BR-TERRACE-BQ",
+          "label": "2-bedroom terrace + BQ",
+          "unit_type": "Terrace",
+          "bedrooms": 2,
+          "has_bq": true,
+          "availability_status": "available",
+          "development_status": "off_plan",
+          "price_amount": 130000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "woodsville-render-1.jpg",
+          "media_type": "photo",
+          "title": "Woodsville — terrace rendering",
+          "url": "/__l5e/assets-v1/b17dce1c-1d0d-44b7-816e-99b9a1f77c73/woodsville-render-1.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "woodsville-render-2.jpg",
+          "media_type": "photo",
+          "title": "Woodsville — street rendering",
+          "url": "/__l5e/assets-v1/57bad93b-cde6-489d-9e2b-d484533a95cd/woodsville-render-2.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "the-cove",
+      "name": "The Cove",
+      "action": "create_new",
+      "target_slug": "the-cove",
+      "category": "housing",
+      "category_basis": "Discover migration property_type",
+      "source_property_name": "The Cove",
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "description": "An exclusive residential development along Akintunde Close, Yaba, with contemporary architecture, refined finishes, and thoughtfully designed spaces.",
+      "offering_description": "Maisonette homes along Akintunde Close, Yaba.",
+      "tagline": "Contemporary living in Yaba.",
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Lagos Mainland",
+        "locality": "Yaba",
+        "development_corridor": "Along Akintunde Close",
+        "location": "Along Akintunde Close, Yaba, Lagos"
+      },
+      "options": [
+        {
+          "source_option_key": "COVE-4BR-MAISONETTE-BQ",
+          "label": "4-bedroom maisonette + BQ",
+          "unit_type": "Maisonette",
+          "bedrooms": 4,
+          "has_bq": true,
+          "availability_status": "available",
+          "development_status": null,
+          "price_amount": 250000000,
+          "currency_code": "NGN",
+          "payment_plans": null,
+          "features": null
+        }
+      ],
+      "media": [
+        {
+          "source_media_key": "the-cove-interior.jpg",
+          "media_type": "photo",
+          "title": "The Cove — interior",
+          "url": "/__l5e/assets-v1/7272e460-8333-4ac8-b026-99b802b74d20/the-cove-interior.jpg",
+          "display_order": 1
+        },
+        {
+          "source_media_key": "the-cove-exterior.jpg",
+          "media_type": "photo",
+          "title": "The Cove — residence",
+          "url": "/__l5e/assets-v1/b7c92df9-fafb-44c1-9df2-c3c463f3000c/the-cove-exterior.jpg",
+          "display_order": 2
+        }
+      ],
+      "missing_source_fields": [
+        "phase",
+        "title_documentation",
+        "features",
+        "payment_plans"
+      ]
+    },
+    {
+      "source_key": "zylus-imperial-court",
+      "name": "Zylus Imperial Court",
+      "action": "create_new",
+      "target_slug": "zylus-imperial-court",
+      "category": null,
+      "category_basis": null,
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Alimosho",
+        "locality": "Akowonjo, Egbeda",
+        "development_corridor": "Off Lagos Mainland / Egbeda axis"
+      },
+      "options": null,
+      "media": null,
+      "source_notes": [
+        "A promo migration references 7% off and a six-month interest-free promotion; these are not a verified base price or complete payment plan."
+      ],
+      "missing_source_fields": [
+        "category",
+        "description",
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    },
+    {
+      "source_key": "rentizy-apartment",
+      "name": "Rentizy Apartment",
+      "action": "create_new",
+      "target_slug": "rentizy-apartment",
+      "category": null,
+      "category_basis": null,
+      "record_status": "active",
+      "availability_status": null,
+      "development_status": null,
+      "phase": null,
+      "title_documentation": null,
+      "geography": {
+        "country": "Nigeria",
+        "country_code": "NG",
+        "state": "Lagos",
+        "city": "Lagos",
+        "lga": "Eti-Osa",
+        "locality": "Lekki Phase 1",
+        "development_corridor": "Marwa Bus Stop corridor"
+      },
+      "options": null,
+      "media": null,
+      "source_notes": [
+        "A promo migration references 5% off and a six-month interest-free promotion; these are not a verified base price or complete payment plan."
+      ],
+      "missing_source_fields": [
+        "category",
+        "description",
+        "unit_options",
+        "base_pricing",
+        "payment_plans",
+        "features",
+        "media",
+        "phase",
+        "title_documentation"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { submitLead } from "@/lib/leads";
 
 interface LeadFormProps {
   source?: string;
@@ -26,6 +27,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
+  const submissionInProgress = useRef(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -34,15 +37,46 @@ export const LeadForm: React.FC<LeadFormProps> = ({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (submissionInProgress.current) return;
 
-    // Simulate API call / Lead submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    setSubmissionError(null);
+
+    try {
+      const { error } = await submitLead({
+        full_name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        country: formData.country,
+        project_interest: projectInterest || undefined,
+        plot_size: formData.plotSize,
+        payment_plan: formData.paymentPlan,
+        budget: formData.budget,
+        timeline: formData.timeline,
+        buyer_type: formData.buyerType,
+        message: formData.message,
+        source,
+      });
+
+      if (error) {
+        setSubmissionError(error);
+        return;
+      }
+
       setSubmitted(true);
-    }, 1000);
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit your request. Please try again."
+      );
+    } finally {
+      submissionInProgress.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -70,7 +104,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6" aria-busy={isSubmitting}>
             {/* Full Name */}
             <div>
               <label className="block text-[11px] font-bold tracking-[0.15em] text-gray-600 uppercase mb-2">
@@ -170,8 +204,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                   <option value="">Select...</option>
                   <option value="300sqm">300 SQM</option>
                   <option value="500sqm">500 SQM</option>
-                  <option value="500sqm">550 SQM</option>
-                  <option value="500sqm">600 SQM</option>
+                  <option value="550sqm">550 SQM</option>
+                  <option value="600sqm">600 SQM</option>
                   <option value="1000sqm">1,000 SQM / Commercial</option>
                 </select>
               </div>
@@ -250,6 +284,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
             {/* Submit Button */}
             <div className="pt-2">
+              {submissionError && (
+                <p role="alert" className="text-sm text-red-700 mb-3">
+                  We couldn't submit your request: {submissionError}
+                </p>
+              )}
               <button
                 type="submit"
                 disabled={isSubmitting}
