@@ -8,6 +8,7 @@ const statusStyles: Record<string, string> = {
   "Selling Fast": "bg-primary/10 text-primary border-primary/30",
   Upcoming: "bg-charcoal/10 text-charcoal border-charcoal/20",
   "Sold Out": "bg-destructive/10 text-destructive border-destructive/20",
+  "Details Pending": "bg-muted text-muted-foreground border-border",
 };
 
 export const ProjectCard = ({ project, index = 0 }: { project: Project; index?: number }) => {

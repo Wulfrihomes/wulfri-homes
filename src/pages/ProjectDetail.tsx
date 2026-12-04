@@ -34,6 +34,9 @@ const ProjectDetail = () => {
   const heroImage = project.heroImage || project.gallery[activeImg] || project.gallery[0];
   const detailContent = projectDetailContent[project.slug];
   const previewImages = detailContent?.galleryPreview?.length ? detailContent.galleryPreview : project.gallery;
+  const initialDeposit = project.initialDeposit === undefined
+    ? project.slug === "country-home-estate" ? "₦300,000" : "₦1,000,000"
+    : project.initialDeposit;
 
   return (
     <Layout>
@@ -82,7 +85,7 @@ const ProjectDetail = () => {
             </div>
 
             <h1 className="font-serif text-4xl md:text-6xl text-white leading-[1.15] mb-6 drop-shadow-sm">
-              {project.type === "Housing" ? "Acquire Luxury at " : "Own Land at "}
+              {project.type === "Housing" ? "Acquire Luxury at " : project.type === "Land" ? "Own Land at " : "Explore "}
               <span className="text-[#D97706] italic font-semibold">{project.name}</span>
             </h1>
 
@@ -214,17 +217,19 @@ const ProjectDetail = () => {
             </div>
           )}
 
-          <div>
-            <p className="eyebrow mb-4">Amenities & Infrastructure</p>
-            <div className="grid md:grid-cols-2 gap-3">
-              {project.amenities.map((a) => (
-                <div key={a} className="flex items-center gap-3 p-4 bg-linen">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span className="text-sm text-charcoal">{a}</span>
-                </div>
-              ))}
+          {project.amenities.length > 0 && (
+            <div>
+              <p className="eyebrow mb-4">Amenities & Infrastructure</p>
+              <div className="grid md:grid-cols-2 gap-3">
+                {project.amenities.map((a) => (
+                  <div key={a} className="flex items-center gap-3 p-4 bg-linen">
+                    <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                    <span className="text-sm text-charcoal">{a}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div>
             <p className="eyebrow mb-4">Location</p>
@@ -278,15 +283,11 @@ const ProjectDetail = () => {
                 Transparent pricing. No hidden charges.
               </h2>
               <p className="text-muted-foreground text-sm">
-                Initial deposit of{" "}
-                <span className="font-semibold text-charcoal">
-                  {project.slug === "country-home-estate"
-                    ? "₦300,000"
-                    : project.slug === "zylus-olumo-pride"
-                    ? "₦1,000,000"
-                    : "₦1,000,000"}
-                </span>
-                . Flexible plans available.
+                {initialDeposit ? (
+                  <>Initial deposit of <span className="font-semibold text-charcoal">{initialDeposit}</span>. Flexible plans available.</>
+                ) : (
+                  "Payment terms and any initial deposit are to be confirmed with our team."
+                )}
               </p>
             </div>
 

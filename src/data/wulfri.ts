@@ -1,5 +1,5 @@
-export type ProjectType = "Land" | "Housing" | "Commercial";
-export type ProjectStatus = "Available" | "Sold Out" | "Upcoming" | "Selling Fast";
+export type ProjectType = "Land" | "Housing" | "Commercial" | "Unspecified";
+export type ProjectStatus = "Available" | "Sold Out" | "Upcoming" | "Selling Fast" | "Details Pending";
 
 // 1. Defined structured Pricing Tiers for flexible details per page
 export interface PricingPlan {
@@ -36,6 +36,7 @@ export interface Project {
   youtubeVideoId?: string;
   developer?: string; // <--- Dynamic Developer Branding
   pricingTiers?: PricingTier[]; // <--- Dynamic Pricing Details
+  initialDeposit?: string | null;
 }
 
 const allProjects: Project[] = [
@@ -601,8 +602,284 @@ const allProjects: Project[] = [
   },
 ];
 
-// FILTERED: Export only Land projects to hide Housing and Commercial projects under review
-export const projects = allProjects.filter((p) => p.type === "Land");
+const sourcePricing = (entries: { title: string; value: string }[]): PricingTier[] =>
+  entries.map(({ title, value }) => ({
+    title,
+    plans: [{ label: "Published price", value }],
+  }));
+
+const discoverProjects: Project[] = [
+  {
+    id: "manny-estate",
+    slug: "manny-estate",
+    name: "Manny Estate",
+    location: "Majidun, Ikorodu",
+    state: "Lagos",
+    type: "Housing",
+    category: "Bungalow Homes",
+    priceFrom: "₦40M",
+    status: "Available",
+    tagline: "Shell-finished homes ready for your personal touch.",
+    description:
+      "Shell-finished terrace bungalow homes in Majidun, Ikorodu, offering buyers the opportunity to personalize their interiors to suit their style and lifestyle.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "2-bedroom terrace bungalow (shell)", value: "₦40M" },
+      { title: "3-bedroom terrace bungalow (shell)", value: "₦50M" },
+    ]),
+  },
+  {
+    id: "marula-park",
+    slug: "marula-park",
+    name: "Marula Park",
+    location: "Lakowe, Lagos",
+    state: "Lagos",
+    type: "Housing",
+    category: "Apartments",
+    priceFrom: "₦60M",
+    status: "Available",
+    tagline: "A gated community in Lagos New Town.",
+    description:
+      "An affordable, gated residential community in Lagos New Town, close to Lakowe Lakes Golf & Country Estate and Beechwood Park I & II, with landscaped surroundings and access to the Lekki-Epe Expressway and Lekki Free Trade Zone.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "1-bedroom apartment", value: "₦60M" },
+      { title: "2-bedroom apartment", value: "₦85M" },
+    ]),
+  },
+  {
+    id: "ibudo-wura",
+    slug: "ibudo-wura",
+    name: "Ibudo-Wura",
+    location: "Lakowe, Lagos",
+    state: "Lagos",
+    type: "Housing",
+    category: "Apartments",
+    priceFrom: "₦65M",
+    status: "Available",
+    tagline: "Affordable modern living near Lakowe Lakes.",
+    description:
+      "A residential estate in Lakowe, Lagos, offering ensuite one- and two-bedroom apartments near Lakowe Lakes Golf & Country Estate and Beechwood Park, with essential amenities and convenient connectivity.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "1-bedroom apartment", value: "₦65M" },
+      { title: "2-bedroom apartment", value: "₦93M" },
+    ]),
+  },
+  {
+    id: "beacon-apartment-phase-2",
+    slug: "beacon-apartment-phase-2",
+    name: "Beacon Apartment Phase 2",
+    location: "Command, Ipaja",
+    state: "Lagos",
+    type: "Housing",
+    category: "Apartments",
+    priceFrom: "₦65M",
+    status: "Available",
+    tagline: "Comfortable, functional living at Command, Ipaja.",
+    description:
+      "A residential development at Command, Ipaja, offering spacious, functional living designed to make homeownership more affordable.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "2-bedroom apartment", value: "₦65M" },
+    ]),
+  },
+  {
+    id: "zylus-prime-resort",
+    slug: "zylus-prime-resort",
+    name: "Zylus Prime Resort",
+    location: "Sangotedo (Hopeville Estate)",
+    state: "Lagos",
+    type: "Unspecified",
+    priceFrom: "Price on request",
+    status: "Details Pending",
+    tagline: "Details pending.",
+    description:
+      "The imported catalogue includes the estate name and location, but no verified description, property category, or price.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "Developer details pending",
+    initialDeposit: null,
+  },
+  {
+    id: "capital-gardens-estate",
+    slug: "capital-gardens-estate",
+    name: "Capital Gardens Estate",
+    location: "Along Lekki-Epe Expressway, Eleko, Ibeju-Lekki",
+    state: "Lagos",
+    type: "Housing",
+    category: "Terrace Homes",
+    priceFrom: "₦95M",
+    status: "Available",
+    tagline: "Contemporary living at Eleko, Ibeju-Lekki.",
+    description:
+      "Nestled within Capital Gardens Estate, Capital Terrace is located along the Lekki–Epe Expressway in Eleko, Ibeju-Lekki. It features stylish architecture, thoughtfully designed spaces, and a tranquil environment, combining contemporary living with lasting value.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "3-bedroom terrace", value: "₦95M" },
+    ]),
+  },
+  {
+    id: "mapple-ville-estate",
+    slug: "mapple-ville-estate",
+    name: "Mapple Ville Estate",
+    location: "By LBS, Lekki-Epe Expressway",
+    state: "Lagos",
+    type: "Housing",
+    category: "Apartments & Terraces",
+    priceFrom: "₦105M",
+    status: "Available",
+    tagline: "Off-plan homes near LBS.",
+    description:
+      "An off-plan residential development by LBS along the Lekki-Epe Expressway. The brochure describes the homes as an opportunity for homeowners and investors in a growing Lekki neighbourhood.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "2-bedroom apartment", value: "₦105M" },
+      { title: "3-bedroom terrace", value: "₦135M" },
+      { title: "3-bedroom terrace + BQ", value: "₦140M" },
+    ]),
+  },
+  {
+    id: "woodsville-estate",
+    slug: "woodsville-estate",
+    name: "Woodsville Estate",
+    location: "Ogombo, by Abraham Adesanya",
+    state: "Lagos",
+    type: "Housing",
+    category: "Terrace Homes",
+    priceFrom: "₦130M",
+    status: "Available",
+    tagline: "Off-plan terrace homes in Ogombo.",
+    description:
+      "An off-plan residential development in Ogombo, by Abraham Adesanya, with two- and three-bedroom terrace homes for homeowners and investors seeking modern living and access to nearby amenities.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "2-bedroom terrace + BQ", value: "₦130M" },
+      { title: "3-bedroom terrace + BQ", value: "₦135M" },
+    ]),
+  },
+  {
+    id: "the-cove",
+    slug: "the-cove",
+    name: "The Cove",
+    location: "Along Akintunde Close, Yaba",
+    state: "Lagos",
+    type: "Housing",
+    category: "Maisonette Homes",
+    priceFrom: "₦250M",
+    status: "Available",
+    tagline: "Contemporary living in Yaba.",
+    description:
+      "An exclusive residential development along Akintunde Close, Yaba, with contemporary architecture, refined finishes, and thoughtfully designed spaces.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "By Imperial Homes Mortgage Bank Limited",
+    initialDeposit: null,
+    pricingTiers: sourcePricing([
+      { title: "4-bedroom maisonette + BQ", value: "₦250M" },
+    ]),
+  },
+  {
+    id: "zylus-imperial-court",
+    slug: "zylus-imperial-court",
+    name: "Zylus Imperial Court",
+    location: "Akowonjo, Egbeda",
+    state: "Lagos",
+    type: "Unspecified",
+    priceFrom: "Price on request",
+    status: "Details Pending",
+    tagline: "Details pending.",
+    description:
+      "The imported catalogue includes the estate name and location, but no verified description, property category, or price.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "Developer details pending",
+    initialDeposit: null,
+  },
+  {
+    id: "rentizy-apartment",
+    slug: "rentizy-apartment",
+    name: "Rentizy Apartment",
+    location: "Lekki Phase 1",
+    state: "Lagos",
+    type: "Unspecified",
+    priceFrom: "Price on request",
+    status: "Details Pending",
+    tagline: "Details pending.",
+    description:
+      "The imported catalogue includes the estate name and location, but no verified description, property category, or price.",
+    heroImage: "/placeholder.svg",
+    gallery: [],
+    amenities: [],
+    paymentPlans: [],
+    featured: false,
+    developer: "Developer details pending",
+    initialDeposit: null,
+  },
+];
+
+const excludedDemoSlugs = new Set([
+  "wulfri-smart-city",
+  "emerald-court",
+  "royal-crest-estate",
+  "wulfri-commercial-park",
+]);
+
+export const projects = [
+  ...allProjects.filter((project) => !excludedDemoSlugs.has(project.slug)),
+  ...discoverProjects,
+];
 
 export interface ProjectDetailContent {
   eyebrow: string;

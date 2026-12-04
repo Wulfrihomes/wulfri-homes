@@ -6,8 +6,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { projects, ProjectType, ProjectStatus } from "@/data/wulfri";
 import { cn } from "@/lib/utils";
 
-const typeFilters: (ProjectType | "All")[] = ["All", "Land", "Housing", "Commercial"];
-const statusFilters: (ProjectStatus | "All")[] = ["All", "Available", "Selling Fast", "Upcoming", "Sold Out"];
+const typeFilters: (ProjectType | "All")[] = ["All", "Land", "Housing", "Commercial", "Unspecified"];
+const statusFilters: (ProjectStatus | "All")[] = ["All", "Available", "Selling Fast", "Upcoming", "Sold Out", "Details Pending"];
 
 const Projects = () => {
   const [searchParams] = useSearchParams();
