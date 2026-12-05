@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Search } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects, ProjectType, ProjectStatus } from "@/data/wulfri";
@@ -16,14 +17,22 @@ const Projects = () => {
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | "All">(
     initialFilter === "upcoming" ? "Upcoming" : initialFilter === "available" ? "Available" : "All"
   );
+  const [searchQuery, setSearchQuery] = useState("");
 
   const filtered = useMemo(() => {
+    const query = searchQuery.trim().toLocaleLowerCase();
     return projects.filter((p) => {
       if (typeFilter !== "All" && p.type !== typeFilter) return false;
       if (statusFilter !== "All" && p.status !== statusFilter) return false;
+      if (
+        query &&
+        ![p.name, p.location, p.state, p.type, p.category, p.tagline]
+          .filter(Boolean)
+          .some((value) => value?.toLocaleLowerCase().includes(query) ?? false)
+      ) return false;
       return true;
     });
-  }, [typeFilter, statusFilter]);
+  }, [typeFilter, statusFilter, searchQuery]);
 
   return (
     <Layout>
@@ -80,6 +89,19 @@ const Projects = () => {
                 ))}
               </div>
             </div>
+          </div>
+
+          <div className="relative mb-8 max-w-md">
+            <label htmlFor="project-search" className="sr-only">Search projects</label>
+            <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone" />
+            <input
+              id="project-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search by project, location, or type"
+              className="w-full border border-border bg-transparent py-3 pl-10 pr-4 text-sm text-charcoal placeholder:text-stone focus:border-primary focus:outline-none"
+            />
           </div>
 
           <div className="mb-8 text-sm text-muted-foreground">
