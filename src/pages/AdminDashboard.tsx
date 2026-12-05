@@ -1,10 +1,11 @@
-import { useEffect, useState, useMemo } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { Loader2, Search, LogOut, Mail, Phone, MessageCircle, Trash2, TrendingUp, Users, Flame, Clock } from "lucide-react";
+import EstateManager from "@/components/admin/EstateManager";
 
 interface Lead {
   id: string;
@@ -32,23 +33,30 @@ interface Lead {
 const STATUSES = ["new", "contacted", "qualified", "inspection_booked", "closed_won", "closed_lost"];
 
 export default function AdminDashboard() {
-  const { user, signOut } = useAuth();
+  const { user, isAdmin, signOut } = useAuth();
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterPriority, setFilterPriority] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
   const [selected, setSelected] = useState<Lead | null>(null);
+  const [activeTab, setActiveTab] = useState<"leads" | "estates">("leads");
 
-  const load = async () => {
+  const load = useCallback(async () => {
+    if (!isAdmin) return;
     setLoading(true);
     const { data, error } = await supabase.from("leads").select("*").order("created_at", { ascending: false });
     if (error) toast.error(error.message);
     else setLeads((data as Lead[]) || []);
     setLoading(false);
-  };
+  }, [isAdmin]);
 
   useEffect(() => {
+    if (!isAdmin) {
+      setLoading(false);
+      return;
+    }
+
     load();
     const ch = supabase
       .channel("leads-changes")
@@ -57,7 +65,7 @@ export default function AdminDashboard() {
     return () => {
       supabase.removeChannel(ch);
     };
-  }, []);
+  }, [isAdmin, load]);
 
   const filtered = useMemo(() => {
     return leads.filter((l) => {
@@ -104,6 +112,10 @@ export default function AdminDashboard() {
 
   const priorityColor = (p: string) =>
     p === "hot" ? "bg-red-100 text-red-700 border-red-300" : p === "warm" ? "bg-amber-100 text-amber-700 border-amber-300" : "bg-slate-100 text-slate-600 border-slate-300";
+  const tabs: { id: "leads" | "estates"; label: string }[] = [
+    ...(isAdmin ? [{ id: "leads" as const, label: "Leads & Inquiries" }] : []),
+    { id: "estates", label: "Estates & Media" },
+  ];
 
   return (
     <div className="min-h-screen bg-linen">
@@ -112,7 +124,7 @@ export default function AdminDashboard() {
         <div className="container-full flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
             <Link to="/" className="font-serif text-lg">Wulfri Homes</Link>
-            <span className="text-[10px] tracking-[0.3em] uppercase text-primary">Admin</span>
+            <span className="text-[10px] tracking-[0.3em] uppercase text-primary">{isAdmin ? "Admin" : "Content Manager"}</span>
           </div>
           <div className="flex items-center gap-4">
             <span className="text-xs text-ivory/60 hidden sm:inline">{user?.email}</span>
@@ -124,6 +136,26 @@ export default function AdminDashboard() {
       </header>
 
       <div className="container-full py-8">
+        <div className="mb-6 flex gap-2 border-b border-border">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setActiveTab(tab.id);
+                setSelected(null);
+              }}
+              className={`border-b-2 px-4 py-3 text-xs uppercase tracking-wider ${
+                activeTab === tab.id ? "border-primary text-charcoal" : "border-transparent text-stone"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        {activeTab === "estates" || !isAdmin ? (
+          <EstateManager />
+        ) : (
+          <>
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {[
@@ -222,6 +254,8 @@ export default function AdminDashboard() {
             </div>
           )}
         </div>
+          </>
+        )}
       </div>
 
       {/* Detail drawer */}
